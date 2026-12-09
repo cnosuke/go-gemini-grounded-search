@@ -67,7 +67,7 @@ func main() {
 
 	// Initialize the client.
 	client, err := search.NewClient(ctx, apiKey,
-		search.WithModelName("gemini-3.8-flash"),
+		search.WithModelName("gemini-4-hydrogen"),
 		search.WithNoRedirection(),
 	)
 	if err != nil {

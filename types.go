@@ -44,7 +44,7 @@ type SafetySetting struct {
 }
 
 // ThinkingLevel controls the level of thinking the model should perform.
-// Recommended for Gemini 3.x series models.
+// Recommended for Gemini 3.x and later models. Gemini 4 models do not support ThinkingLevelMinimal.
 type ThinkingLevel string
 
 // Constants for ThinkingLevel
@@ -58,8 +58,9 @@ const (
 
 // ThinkingConfig controls the Gemini model's thinking behavior.
 //
-// For Gemini 3.x series models (e.g., gemini-3.8-flash, gemini-3.1-pro-preview),
+// For Gemini 3.x and later models (e.g., gemini-4-hydrogen, gemini-4-neon),
 // use ThinkingLevel (ThinkingLevelMinimal, ThinkingLevelLow, ThinkingLevelMedium, ThinkingLevelHigh).
+// Gemini 4 models do not support ThinkingLevelMinimal.
 // For Gemini 2.5 series models, use ThinkingBudget (numeric token count).
 // When this config is nil (the default), the model's built-in thinking behavior is used as-is.
 type ThinkingConfig struct {
@@ -71,7 +72,7 @@ type ThinkingConfig struct {
 	// Recommended for Gemini 2.5 series models.
 	ThinkingBudget *int32 `json:"thinking_budget,omitempty"`
 	// ThinkingLevel controls the level of thinking the model should perform.
-	// Recommended for Gemini 3.x series models.
+	// Recommended for Gemini 3.x and later models.
 	ThinkingLevel ThinkingLevel `json:"thinking_level,omitempty"`
 }
 

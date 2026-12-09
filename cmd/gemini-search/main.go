@@ -12,7 +12,7 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
-const defaultModel = "gemini-3.8-flash"
+const defaultModel = "gemini-4-hydrogen"
 
 func parseThinkingLevel(s string) (search.ThinkingLevel, error) {
 	switch strings.ToUpper(s) {
@@ -103,7 +103,7 @@ func main() {
 			&cli.StringFlag{
 				Name:    "thinking-level",
 				Aliases: []string{"t"},
-				Usage:   "Thinking level for the model (minimal, low, medium, high). For Gemini 3.x series models (e.g., gemini-3.8-flash, gemini-3.1-pro-preview).",
+				Usage:   "Thinking level for the model (minimal, low, medium, high). For Gemini 3.x and later models; Gemini 4 models do not support minimal.",
 			},
 			&cli.BoolFlag{
 				Name:    "verbose",
