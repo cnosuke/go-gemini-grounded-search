@@ -3,13 +3,26 @@ package search
 import (
 	"net/http"
 	"time"
+
+	ierrors "github.com/cnosuke/go-gemini-grounded-search/internal/errors"
 )
 
 // ClientConfig holds the configuration for the Gemini API client.
 type ClientConfig struct {
 	// APIKey is the Google AI API key for authenticating requests.
-	// This field is mandatory.
+	// Required unless UseVertexAI is true, in which case it is ignored.
 	APIKey string
+
+	// UseVertexAI selects the Vertex AI backend, authenticated with
+	// Application Default Credentials, instead of the Gemini API with an API key.
+	UseVertexAI bool
+
+	// Project is the Google Cloud project ID. Required when UseVertexAI is true.
+	Project string
+
+	// Location is the Vertex AI location (e.g., "global", "us-central1").
+	// Required when UseVertexAI is true.
+	Location string
 
 	// ModelName is the default Gemini model to be used for requests (e.g., "gemini-3.8-flash").
 	// Can be overridden per request via GenerationParams.
@@ -66,14 +79,10 @@ type ClientConfig struct {
 
 // newDefaultClientConfig creates a ClientConfig with sensible default values.
 // These defaults will be defined in constants.go.
-func newDefaultClientConfig(apiKey string) (*ClientConfig, error) {
-	if apiKey == "" {
-		return nil, ErrMissingAPIKey
-	}
+func newDefaultClientConfig() *ClientConfig {
 	defaultTemp := DefaultTemperature
 
 	return &ClientConfig{
-		APIKey:             apiKey,
 		ModelName:          DefaultModelName,
 		DefaultTemperature: &defaultTemp,
 		// DefaultMaxOutputTokens, DefaultTopK, DefaultTopP can be left nil to use SDK/API defaults
@@ -82,16 +91,25 @@ func newDefaultClientConfig(apiKey string) (*ClientConfig, error) {
 		DisableGoogleSearchToolGlobally: false, // Enable grounding by default for this library
 		RequestTimeout:                  DefaultRequestTimeout,
 		NoRedirection:                   false, // Default to following redirects
-	}, nil
+	}
 }
 
-// validate checks if the essential parts of the ClientConfig are valid.
-// Currently, it only checks for the APIKey.
+// validate checks the settings required by the Vertex AI backend.
 func (c *ClientConfig) validate() error {
-	if c.APIKey == "" {
-		// This error (e.g., ErrMissingAPIKey) will be defined in errors.go
-		return ErrMissingAPIKey
+	if !c.UseVertexAI {
+		return nil
 	}
-	// Add other validations as necessary, e.g., for ModelName format, etc.
+
+	if c.Project == "" {
+		return ierrors.Wrap(ErrMissingVertexAIConfig, "project is empty")
+	}
+	if c.Location == "" {
+		return ierrors.Wrap(ErrMissingVertexAIConfig, "location is empty")
+	}
+	// The genai SDK attaches ADC only to an HTTP client it creates itself, and a custom
+	// client's transport is also reused for resolving grounding URLs on arbitrary hosts.
+	if c.HTTPClient != nil {
+		return ierrors.Wrap(ErrUnsupportedFunctionality, "custom HTTP client cannot be used with Vertex AI")
+	}
 	return nil
 }

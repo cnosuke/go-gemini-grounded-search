@@ -14,6 +14,9 @@ var (
 	// ErrMissingAPIKey is returned when the API key is not provided during client initialization.
 	ErrMissingAPIKey = errors.New("gemini: API key is missing")
 
+	// ErrMissingVertexAIConfig is returned when the project or location is not provided for a Vertex AI client.
+	ErrMissingVertexAIConfig = errors.New("gemini: Vertex AI project or location is missing")
+
 	// ErrInvalidModelName is returned if an invalid or empty model name is provided.
 	ErrInvalidModelName = errors.New("gemini: model name is invalid or empty")
 

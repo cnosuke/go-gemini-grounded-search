@@ -10,7 +10,7 @@ const (
 
 	// LibraryVersion is the current version of this library.
 	// Follow semantic versioning (https://semver.org/).
-	LibraryVersion = "1.6.1"
+	LibraryVersion = "1.7.0"
 )
 
 // Default configuration values for the client.
