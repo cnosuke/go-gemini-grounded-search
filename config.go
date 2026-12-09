@@ -94,9 +94,12 @@ func newDefaultClientConfig() *ClientConfig {
 	}
 }
 
-// validate checks the settings required by the Vertex AI backend.
+// validate checks that the credentials match the selected backend.
 func (c *ClientConfig) validate() error {
 	if !c.UseVertexAI {
+		if c.APIKey == "" {
+			return ErrMissingAPIKey
+		}
 		return nil
 	}
 

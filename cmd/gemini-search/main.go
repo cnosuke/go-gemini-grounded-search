@@ -31,11 +31,17 @@ func parseThinkingLevel(s string) (search.ThinkingLevel, error) {
 
 func newClient(ctx context.Context, cmd *cli.Command, opts []search.ClientOption) (*search.Client, error) {
 	if cmd.Bool("vertex") {
+		if cmd.IsSet("api-key") {
+			return nil, cli.Exit("--api-key cannot be used with Vertex AI (--vertex or GOOGLE_GENAI_USE_VERTEXAI), which authenticates with Application Default Credentials.", 1)
+		}
 		project := cmd.String("project")
 		if project == "" {
 			return nil, cli.Exit("Project is required for Vertex AI. Set it with --project or the GOOGLE_CLOUD_PROJECT environment variable.", 1)
 		}
 		location := cmd.String("location")
+		if location == "" {
+			return nil, cli.Exit("Location is required for Vertex AI. Set it with --location or the GOOGLE_CLOUD_LOCATION environment variable.", 1)
+		}
 		if cmd.Bool("verbose") {
 			log.Printf("Backend: Vertex AI (project: %s, location: %s)", project, location)
 		}
