@@ -24,7 +24,7 @@ type ClientConfig struct {
 	// Required when UseVertexAI is true.
 	Location string
 
-	// ModelName is the default Gemini model to be used for requests (e.g., "gemini-3.8-flash").
+	// ModelName is the default Gemini model to be used for requests (e.g., "gemini-4-hydrogen").
 	// Can be overridden per request via GenerationParams.
 	ModelName string
 
@@ -53,7 +53,7 @@ type ClientConfig struct {
 
 	// DefaultThinkingConfig controls the Gemini model's thinking behavior.
 	// If nil (default), the model's built-in thinking behavior is used as-is.
-	// For Gemini 3 series models, use ThinkingLevel (e.g., ThinkingLevelLow).
+	// For Gemini 3.x and later models, use ThinkingLevel (e.g., ThinkingLevelLow).
 	// For Gemini 2.5 series models, use ThinkingBudget (set to 0 to disable thinking).
 	DefaultThinkingConfig *ThinkingConfig
 

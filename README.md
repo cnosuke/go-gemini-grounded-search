@@ -60,8 +60,8 @@ func main() {
 	ctx := context.Background()
 
 	// Create a new client with your API key
-	// By default, it will use "gemini-3.8-flash" (see constants.go).
-	// For higher reasoning quality, use WithModelName("gemini-3.1-pro-preview").
+	// By default, it will use "gemini-4-hydrogen" (see constants.go).
+	// For higher reasoning quality, use WithModelName("gemini-4-neon").
 	// Google Search Tool is enabled by default.
 	client, err := search.NewClient(ctx, apiKey)
 	if err != nil {
@@ -146,7 +146,7 @@ func main() {
 	client, err := search.NewClient(
 		ctx,
 		apiKey,
-		search.WithModelName("gemini-3.1-pro-preview"),            // Use Gemini 3.1 Pro for higher reasoning quality
+		search.WithModelName("gemini-4-neon"),                     // Use Gemini 4 Neon for higher reasoning quality
 		search.WithDefaultTemperature(temperatureValue),        // Adjust temperature (see options.go)
 		search.WithDefaultMaxOutputTokens(maxTokensValue),      // Adjust max output tokens
 		search.WithRequestTimeout(90*time.Second),              // Set a request timeout
@@ -189,7 +189,7 @@ var temp float32 = 0.2
 client, err := search.NewClient(
     ctx,
     "your-api-key",
-    search.WithModelName("gemini-3.1-pro-preview"), // or "gemini-3.8-flash" for faster/cheaper
+    search.WithModelName("gemini-4-neon"), // or "gemini-4-hydrogen" for faster/cheaper
     search.WithDefaultTemperature(temp),
 )
 
@@ -267,13 +267,13 @@ The helper functions in `errors.go` (e.g., `IsAPIError`, `IsContentBlockedError`
 
 The library supports several configuration options through the functional options pattern passed to `NewClient` or `NewVertexAIClient` (see `options.go` for all available options):
 
-- `WithModelName(name string)`: Specifies which Gemini model to use (e.g., `"gemini-3.8-flash"` or `"gemini-3.1-pro-preview"`).
+- `WithModelName(name string)`: Specifies which Gemini model to use (e.g., `"gemini-4-hydrogen"` or `"gemini-4-neon"`).
 - `WithDefaultTemperature(temp float32)`: Sets the default generation temperature (0.0 for more factual, higher for more creative).
 - `WithDefaultMaxOutputTokens(tokens int32)`: Sets the default maximum number of tokens to generate.
 - `WithDefaultTopK(k int32)`: Sets the default TopK sampling parameter.
 - `WithDefaultTopP(p float32)`: Sets the default TopP (nucleus) sampling parameter.
 - `WithDefaultSafetySettings(settings []*SafetySetting)`: Sets default safety settings.
-- `WithDefaultThinkingConfig(tc *ThinkingConfig)`: Controls the model's thinking behavior. For Gemini 3.x series models, use `ThinkingLevel` (`ThinkingLevelMinimal`, `ThinkingLevelLow`, `ThinkingLevelMedium`, `ThinkingLevelHigh`). For Gemini 2.5 series models, use `ThinkingBudget` (set to `0` to disable thinking).
+- `WithDefaultThinkingConfig(tc *ThinkingConfig)`: Controls the model's thinking behavior. For Gemini 3.x and later models, use `ThinkingLevel` (`ThinkingLevelMinimal`, `ThinkingLevelLow`, `ThinkingLevelMedium`, `ThinkingLevelHigh`; Gemini 4 models do not support `ThinkingLevelMinimal`). For Gemini 2.5 series models, use `ThinkingBudget` (set to `0` to disable thinking).
 - `WithHTTPClient(client *http.Client)`: Provides a custom HTTP client. Not available with `NewVertexAIClient`.
 - `WithRequestTimeout(timeout time.Duration)`: Sets a default timeout for API requests.
 - `WithGoogleSearchToolDisabled(disabled bool)`: Allows disabling the Google Search Tool globally for the client.

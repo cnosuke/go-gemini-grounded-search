@@ -93,7 +93,7 @@ func WithDefaultSafetySettings(settings []*SafetySetting) ClientOption {
 // WithDefaultThinkingConfig sets the default thinking configuration for the client.
 // If nil is passed, the model's built-in thinking behavior is used as-is.
 //
-// For Gemini 3.x series models (e.g., gemini-3.8-flash, gemini-3.1-pro-preview),
+// For Gemini 3.x and later models (e.g., gemini-4-hydrogen, gemini-4-neon),
 // use ThinkingLevel:
 //
 //	search.WithDefaultThinkingConfig(&search.ThinkingConfig{
@@ -101,6 +101,7 @@ func WithDefaultSafetySettings(settings []*SafetySetting) ClientOption {
 //	})
 //
 // Available ThinkingLevel values: ThinkingLevelMinimal, ThinkingLevelLow, ThinkingLevelMedium, ThinkingLevelHigh.
+// Gemini 4 models do not support ThinkingLevelMinimal.
 //
 // For Gemini 2.5 series models, use ThinkingBudget:
 //
