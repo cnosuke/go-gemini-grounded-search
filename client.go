@@ -55,12 +55,10 @@ type Client struct {
 }
 
 // NewClient creates and initializes a new Gemini API client.
-// apiKey is your Google AI API key.
+// apiKey is your Google AI API key. The client always uses the Gemini API,
+// regardless of GOOGLE_GENAI_USE_VERTEXAI; use NewVertexAIClient for Vertex AI.
 // opts are functional options to customize the client's behavior.
 func NewClient(ctx context.Context, apiKey string, opts ...ClientOption) (*Client, error) {
-	if apiKey == "" {
-		return nil, ErrMissingAPIKey
-	}
 	cfg := newDefaultClientConfig()
 	cfg.APIKey = apiKey
 	return newClient(ctx, cfg, opts)
@@ -88,6 +86,7 @@ func newClient(ctx context.Context, cfg *ClientConfig, opts []ClientOption) (*Cl
 	}
 
 	sdkConfig := &genai.ClientConfig{
+		Backend:    genai.BackendGeminiAPI,
 		APIKey:     cfg.APIKey,
 		HTTPClient: cfg.HTTPClient,
 	}

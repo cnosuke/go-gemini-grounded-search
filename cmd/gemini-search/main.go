@@ -60,7 +60,7 @@ func newClient(ctx context.Context, cmd *cli.Command, opts []search.ClientOption
 		return nil, cli.Exit("API key is required. Set it with --api-key or the GEMINI_API_KEY environment variable, or use --vertex.", 1)
 	}
 	if cmd.Bool("verbose") {
-		log.Printf("API Key: %s****%s", apiKey[:4], apiKey[len(apiKey)-4:])
+		log.Printf("Backend: Gemini API (API key)")
 	}
 	client, err := search.NewClient(ctx, apiKey, opts...)
 	if err != nil {
