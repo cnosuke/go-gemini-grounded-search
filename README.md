@@ -18,7 +18,7 @@ A Go client library for Google's Gemini API, focusing on leveraging its Google S
 ## Prerequisites
 
 - Go 1.27 or later (refer to `go.mod` in the library for precise module dependencies)
-- A Google Gemini API Key. You can obtain one from [Google AI Studio](https://aistudio.google.com/app/apikey).
+- Either a Google Gemini API Key from [Google AI Studio](https://aistudio.google.com/app/apikey), or a Google Cloud project with Vertex AI enabled and [Application Default Credentials](https://cloud.google.com/docs/authentication/application-default-credentials) (e.g., `gcloud auth application-default login`).
 
 ## Installation
 
@@ -95,6 +95,17 @@ func main() {
 
 ```bash
 export GEMINI_API_KEY="your-api-key"
+gemini-search "幼児を連れても安心のオススメ東京観光スポットを教えて"
+```
+
+### Vertex AI
+
+With `--vertex`, the CLI calls Gemini on Vertex AI and authenticates with Application Default Credentials instead of an API key. The location defaults to `global`.
+
+```bash
+gcloud auth application-default login
+export GOOGLE_GENAI_USE_VERTEXAI=true      # or --vertex
+export GOOGLE_CLOUD_PROJECT="your-project" # or --project
 gemini-search "幼児を連れても安心のオススメ東京観光スポットを教えて"
 ```
 
@@ -181,6 +192,9 @@ client, err := search.NewClient(
     search.WithModelName("gemini-3.1-pro-preview"), // or "gemini-3.8-flash" for faster/cheaper
     search.WithDefaultTemperature(temp),
 )
+
+// Create a client for Gemini on Vertex AI, authenticated with Application Default Credentials
+client, err := search.NewVertexAIClient(ctx, "your-project", "global")
 ```
 
 ### Generating Grounded Content
@@ -251,7 +265,7 @@ The helper functions in `errors.go` (e.g., `IsAPIError`, `IsContentBlockedError`
 
 ## Configuration
 
-The library supports several configuration options through the functional options pattern passed to `NewClient` (see `options.go` for all available options):
+The library supports several configuration options through the functional options pattern passed to `NewClient` or `NewVertexAIClient` (see `options.go` for all available options):
 
 - `WithModelName(name string)`: Specifies which Gemini model to use (e.g., `"gemini-3.8-flash"` or `"gemini-3.1-pro-preview"`).
 - `WithDefaultTemperature(temp float32)`: Sets the default generation temperature (0.0 for more factual, higher for more creative).
@@ -260,7 +274,7 @@ The library supports several configuration options through the functional option
 - `WithDefaultTopP(p float32)`: Sets the default TopP (nucleus) sampling parameter.
 - `WithDefaultSafetySettings(settings []*SafetySetting)`: Sets default safety settings.
 - `WithDefaultThinkingConfig(tc *ThinkingConfig)`: Controls the model's thinking behavior. For Gemini 3.x series models, use `ThinkingLevel` (`ThinkingLevelMinimal`, `ThinkingLevelLow`, `ThinkingLevelMedium`, `ThinkingLevelHigh`). For Gemini 2.5 series models, use `ThinkingBudget` (set to `0` to disable thinking).
-- `WithHTTPClient(client *http.Client)`: Provides a custom HTTP client.
+- `WithHTTPClient(client *http.Client)`: Provides a custom HTTP client. Not available with `NewVertexAIClient`.
 - `WithRequestTimeout(timeout time.Duration)`: Sets a default timeout for API requests.
 - `WithGoogleSearchToolDisabled(disabled bool)`: Allows disabling the Google Search Tool globally for the client.
 - `WithNoRedirection()`: Resolves original URLs from redirect URLs returned by the grounding service.
